@@ -62,6 +62,13 @@ These variables configure how clients connect to your actors.
 | `RIVETKIT_RUNTIME` | Runtime binding to use for RivetKit core: `auto`, `native`, or `wasm`. Defaults to `auto`. |
 | `RIVETKIT_STORAGE_PATH` | Overrides the default file-system storage path used by RivetKit when using the default driver. |
 
+## Lifecycle
+
+| Environment Variable | Description |
+|---------------------|-------------|
+| `RIVETKIT_AUTO_LISTEN` | Overrides whether `registry.start()` auto-promotes to `registry.listen()`. Set to `1` to force on, `0` to force off. When unset, auto-listen activates if `NODE_ENV === "production"`. |
+| `RIVETKIT_PUBLIC_DIR` | Directory of static assets to serve alongside the framework routes when calling `registry.listen()`. Used as a fallback when `opts.publicDir` is not passed. On auto-listen via `registry.start()`, defaults to `/public` when this env var is unset. |
+
 ## Logging
 
 | Environment Variable | Description |
